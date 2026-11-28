@@ -5,7 +5,7 @@ import { Observable, map } from 'rxjs';
 
 import { RespuestaProductos } from '../interfaces/respuesta-productos.interface';
 import { Categoria } from '../interfaces/categoria.interface';
-
+import { environment } from '../../environments/environment';
 
 interface RespuestaCategorias {
   count: number;
@@ -21,8 +21,8 @@ export class ProductoApi {
 
   private http = inject(HttpClient);
 
-  private url = 'http://127.0.0.1:8000/api/productos/';
-  private urlCategorias = 'http://127.0.0.1:8000/api/categorias/';
+  private url = `${environment.apiUrl}/api/productos/`;
+  private urlCategorias = `${environment.apiUrl}/api/categorias/`;
 
   private obtenerHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');

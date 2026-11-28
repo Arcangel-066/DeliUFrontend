@@ -2,6 +2,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+
+
 
 import { Categoria } from '../interfaces/categoria.interface';
 
@@ -12,7 +15,7 @@ export class CategoriaApi {
 
   private http = inject(HttpClient);
 
-  private url = 'http://127.0.0.1:8000/api/categorias/';
+  private url = `${environment.apiUrl}/api/categorias/`;
 
   // Consultar todas las categorías
   obtenerCategorias(): Observable<any> {

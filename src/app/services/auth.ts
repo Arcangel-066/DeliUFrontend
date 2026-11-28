@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 interface RespuestaAuth {
   message: string;
@@ -23,7 +24,7 @@ export class AuthService {
 
   private http = inject(HttpClient);
 
-  private url = 'http://127.0.0.1:8000/api/auth/';
+  private url = `${environment.apiUrl}/api/auth/`;
 
   iniciarSesion(datos: {
     username: string;

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DeliU</string>
+    <string name="title_activity_main">DeliU</string>
+    <string name="package_name">com.deliu.app</string>
+    <string name="custom_url_scheme">com.deliu.app</string>
+</resources>

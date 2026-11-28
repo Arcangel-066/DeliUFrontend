@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Usuario {
   id: number;
@@ -19,7 +20,7 @@ export interface Usuario {
 export class UsuarioApi {
 
   private http = inject(HttpClient);
-  private url = 'http://127.0.0.1:8000/api/usuarios/';
+  private url = `${environment.apiUrl}/api/usuarios/`;
 
   obtenerUsuarios(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(this.url, {
