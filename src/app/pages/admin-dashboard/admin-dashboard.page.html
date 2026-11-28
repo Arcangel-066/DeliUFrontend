@@ -1,0 +1,155 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>DeliU Admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding dashboard-content">
+
+  <!-- Bienvenida -->
+  <section class="dashboard-bienvenida">
+    <span class="etiqueta">CENTRO DE ADMINISTRACIÓN</span>
+    <h1>¡Hola, administrador! ☕</h1>
+    <p>Gestiona tu cafetería y mantén todo bajo control.</p>
+
+    <ion-button
+      class="boton-actualizar"
+      (click)="cargarIndicadores()"
+      [disabled]="cargandoIndicadores">
+      {{ cargandoIndicadores ? 'Actualizando...' : '↻ Actualizar estadísticas' }}
+    </ion-button>
+  </section>
+
+  <!-- Indicadores -->
+  <section class="dashboard-seccion">
+    <span class="etiqueta">RESUMEN GENERAL</span>
+    <h2>Tu cafetería en números</h2>
+
+    <div class="indicadores">
+
+      <ion-card class="indicador-card pedidos" (click)="irA('/admin-pedidos')">
+        <ion-card-content>
+          <span class="indicador-icono">🛍️</span>
+          <p>Total de pedidos</p>
+          <h3>{{ totalPedidos }}</h3>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="indicador-card productos" (click)="irA('/admin-productos')">
+        <ion-card-content>
+          <span class="indicador-icono">☕</span>
+          <p>Productos registrados</p>
+          <h3>{{ totalProductos }}</h3>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="indicador-card usuarios" (click)="irA('/admin-usuarios')">
+        <ion-card-content>
+          <span class="indicador-icono">👥</span>
+          <p>Usuarios registrados</p>
+          <h3>{{ totalUsuarios }}</h3>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="indicador-card pendientes" (click)="irA('/admin-pedidos')">
+        <ion-card-content>
+          <span class="indicador-icono">⏳</span>
+          <p>Pedidos pendientes</p>
+          <h3>{{ pedidosPendientes }}</h3>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+  </section>
+
+  <!-- Estado de pedidos -->
+  <section class="dashboard-seccion">
+    <span class="etiqueta">ACTIVIDAD</span>
+    <h2>Estado de los pedidos</h2>
+
+    <ion-card class="estado-card">
+      <ion-card-content>
+
+        <div class="estado-fila">
+          <span>🟡 Pendientes</span>
+          <strong>{{ pedidosPendientes }}</strong>
+        </div>
+
+        <div class="estado-fila">
+          <span>🔵 En preparación</span>
+          <strong>{{ pedidosEnPreparacion }}</strong>
+        </div>
+
+        <div class="estado-fila">
+          <span>🟢 Listos</span>
+          <strong>{{ pedidosListos }}</strong>
+        </div>
+
+        <div class="estado-fila">
+          <span>📦 Entregados</span>
+          <strong>{{ pedidosEntregados }}</strong>
+        </div>
+
+        <div class="estado-fila">
+          <span>🔴 Cancelados</span>
+          <strong>{{ pedidosCancelados }}</strong>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </section>
+
+  <!-- Módulos administrativos -->
+  <section class="dashboard-seccion">
+    <span class="etiqueta">HERRAMIENTAS</span>
+    <h2>Gestión de DeliU</h2>
+    <p class="descripcion-seccion">Selecciona el módulo que deseas administrar.</p>
+
+    <div class="modulos-grid">
+
+      <ion-card class="modulo-card" (click)="irA('/admin-pedidos')">
+        <ion-card-content>
+          <span class="modulo-icono">🛍️</span>
+          <h3>Pedidos</h3>
+          <p>Consulta pedidos y actualiza sus estados.</p>
+          <span class="modulo-enlace">Administrar →</span>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="modulo-card" (click)="irA('/admin-productos')">
+        <ion-card-content>
+          <span class="modulo-icono">☕</span>
+          <h3>Productos</h3>
+          <p>Crea, edita y elimina productos.</p>
+          <span class="modulo-enlace">Administrar →</span>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="modulo-card" (click)="irA('/admin-categorias')">
+        <ion-card-content>
+          <span class="modulo-icono">📂</span>
+          <h3>Categorías</h3>
+          <p>Organiza las categorías del catálogo.</p>
+          <span class="modulo-enlace">Administrar →</span>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="modulo-card" (click)="irA('/admin-usuarios')">
+        <ion-card-content>
+          <span class="modulo-icono">👥</span>
+          <h3>Usuarios</h3>
+          <p>Consulta cuentas y administra sus roles.</p>
+          <span class="modulo-enlace">Administrar →</span>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+  </section>
+
+  <p class="dashboard-footer">DeliU · Administración 🤎</p>
+
+</ion-content>

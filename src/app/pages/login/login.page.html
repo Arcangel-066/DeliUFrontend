@@ -1,0 +1,57 @@
+ <ion-content class="ion-padding login-content">
+
+  <div class="login-container">
+
+    <div class="login-logo">☕</div>
+
+    <span class="etiqueta">CAFETERÍA UNIVERSITARIA</span>
+
+    <h1>¡Bienvenido a DeliU!</h1>
+    <p class="subtitulo">Tu pausa favorita comienza aquí.</p>
+
+    <div class="formulario">
+
+      <div class="campo">
+        <label for="correo">Nombre de usuario</label>
+        <input
+          id="correo"
+          type="text"
+          [(ngModel)]="correo"
+          (input)="limpiarError()"
+          placeholder="Ingresa tu nombre de usuario">
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          type="password"
+          [(ngModel)]="contrasena"
+          (input)="limpiarError()"
+          placeholder="Ingresa tu contraseña">
+      </div>
+
+      <ion-button
+        expand="block"
+        class="boton-login"
+        (click)="iniciarSesion()"
+        [disabled]="cargando">
+        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+      </ion-button>
+
+      @if (error) {
+        <p class="mensaje-error">{{ error }}</p>
+      }
+
+    </div>
+
+    <p class="registro">
+      ¿Todavía no tienes cuenta?
+      <a routerLink="/registro">Regístrate</a>
+    </p>
+
+    <p class="pie-login">Hecho para disfrutar cada momento 🤎</p>
+
+  </div>
+
+</ion-content>

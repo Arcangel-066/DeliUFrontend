@@ -1,0 +1,58 @@
+
+<ion-card class="producto-card">
+
+  <!-- Fotografía del producto -->
+  <div class="producto-imagen">
+    <img
+      [src]="imagen || 'assets/productos/default.jpg'"
+      [alt]="nombre"
+    />
+  </div>
+
+  <div class="producto-acento"></div>
+
+  <ion-card-header>
+    <div class="producto-categoria">
+      {{ categoria_nombre }}
+    </div>
+
+    <ion-card-title>
+      {{ nombre }}
+    </ion-card-title>
+
+    <ion-card-subtitle>
+      {{ descripcion }}
+    </ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <div class="producto-precio">
+      ${{ precio | number:'1.0-0':'es-CO' }}
+    </div>
+
+    <div class="producto-informacion">
+      <span>
+        <ion-icon name="time-outline"></ion-icon>
+        {{ tiempo_preparacion }} min
+      </span>
+
+      <ion-badge [color]="disponible ? 'success' : 'danger'">
+        {{ disponible ? 'Disponible' : 'Agotado' }}
+      </ion-badge>
+    </div>
+
+    <ion-button
+      expand="block"
+      class="boton-agregar"
+      (click)="agregarAlPedido()"
+      [disabled]="!disponible">
+
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Agregar al pedido
+
+    </ion-button>
+
+  </ion-card-content>
+
+</ion-card>

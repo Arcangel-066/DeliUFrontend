@@ -1,0 +1,80 @@
+
+<ion-content class="ion-padding registro-content">
+
+  <div class="registro-container">
+
+    <div class="registro-logo">☕</div>
+
+    <span class="etiqueta">ÚNETE A DELIU</span>
+
+    <h1>Crear una cuenta</h1>
+    <p class="subtitulo">Regístrate y disfruta de tus favoritos.</p>
+
+    <div class="formulario">
+
+      <ion-item class="campo-registro">
+        <ion-input
+          label="Nombre de usuario"
+          labelPlacement="floating"
+          [(ngModel)]="usuario.username">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-registro">
+        <ion-input
+          label="Nombres"
+          labelPlacement="floating"
+          [(ngModel)]="usuario.first_name">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-registro">
+        <ion-input
+          label="Apellidos"
+          labelPlacement="floating"
+          [(ngModel)]="usuario.last_name">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-registro">
+        <ion-input
+          label="Correo electrónico"
+          type="email"
+          labelPlacement="floating"
+          [(ngModel)]="usuario.email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-registro">
+        <ion-input
+          label="Contraseña"
+          type="password"
+          labelPlacement="floating"
+          [(ngModel)]="usuario.password">
+        </ion-input>
+      </ion-item>
+
+      @if (error) {
+        <p class="mensaje-error">{{ error }}</p>
+      }
+
+      <ion-button
+        expand="block"
+        class="boton-registro"
+        (click)="registrar()"
+        [disabled]="cargando">
+        {{ cargando ? 'Registrando...' : 'Crear cuenta' }}
+      </ion-button>
+
+    </div>
+
+    <p class="iniciar-sesion">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+
+    <p class="pie-registro">Tu cafetería, tu momento 🤎</p>
+
+  </div>
+
+</ion-content>

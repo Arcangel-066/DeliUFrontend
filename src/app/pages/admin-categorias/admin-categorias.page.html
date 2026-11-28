@@ -1,0 +1,144 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/admin-dashboard">← PANEL</ion-button>
+    </ion-buttons>
+    <ion-title>DeliU · Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding categorias-content">
+
+  <!-- ENCABEZADO -->
+  <section class="categorias-encabezado">
+    <span class="etiqueta">ORGANIZACIÓN DEL CATÁLOGO</span>
+    <h1>Administrar categorías</h1>
+    <p>Organiza los productos de tu cafetería por categorías.</p>
+
+    <ion-button expand="block" class="boton-agregar"
+      (click)="abrirFormulario()">
+      + Agregar categoría
+    </ion-button>
+  </section>
+
+  <!-- FORMULARIO -->
+  @if (mostrarFormulario) {
+    <section class="formulario-categoria">
+
+      <span class="etiqueta">CATÁLOGO DELIU</span>
+      <h2>{{ editando ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+      <p>Completa la información de la categoría.</p>
+
+      <ion-item class="campo-categoria">
+        <ion-input
+          label="Nombre"
+          labelPlacement="stacked"
+          placeholder="Ej: Postres"
+          [(ngModel)]="categoriaFormulario.nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-categoria">
+        <ion-textarea
+          label="Descripción"
+          labelPlacement="stacked"
+          placeholder="Describe la categoría"
+          [(ngModel)]="categoriaFormulario.descripcion">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" class="boton-guardar"
+        (click)="guardarCategoria()">
+        {{ editando ? 'Guardar cambios' : 'Registrar categoría' }}
+      </ion-button>
+
+      <ion-button expand="block" class="boton-cancelar"
+        (click)="cancelarFormulario()">
+        Cancelar
+      </ion-button>
+
+    </section>
+  }
+
+  <!-- CARGANDO -->
+  @if (cargando) {
+    <div class="mensaje-categorias">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando categorías...</p>
+    </div>
+  }
+
+  <!-- ERROR -->
+  @if (error) {
+    <div class="mensaje-error">
+      {{ error }}
+    </div>
+  }
+
+  <!-- CATÁLOGO -->
+  @if (!cargando && !error) {
+
+    <section class="catalogo-categorias">
+
+      <div class="catalogo-titulo">
+        <div>
+          <span class="etiqueta">TU ORGANIZACIÓN</span>
+          <h2>Categorías registradas</h2>
+        </div>
+
+        <span class="contador-categorias">
+          {{ categorias.length }}
+        </span>
+      </div>
+
+      @if (categorias.length === 0) {
+        <div class="categorias-vacio">
+          <span>📂</span>
+          <h3>Aún no hay categorías</h3>
+          <p>Agrega tu primera categoría al catálogo.</p>
+        </div>
+      }
+
+      <div class="categorias-grid">
+
+        @for (categoria of categorias; track categoria.id) {
+          <ion-card class="categoria-card">
+
+            <ion-card-content>
+
+              <div class="categoria-icono">📂</div>
+
+              <h3>{{ categoria.nombre }}</h3>
+
+              <p class="categoria-descripcion">
+                {{ categoria.descripcion || 'Sin descripción registrada.' }}
+              </p>
+
+              <div class="categoria-acciones">
+
+                <ion-button expand="block" class="boton-editar"
+                  (click)="editarCategoria(categoria)">
+                  Editar categoría
+                </ion-button>
+
+                <ion-button expand="block" class="boton-eliminar"
+                  (click)="eliminarCategoria(categoria)">
+                  Eliminar categoría
+                </ion-button>
+
+              </div>
+
+            </ion-card-content>
+
+          </ion-card>
+        }
+
+      </div>
+
+    </section>
+  }
+
+  <p class="categorias-footer">DeliU · Administración 🤎</p>
+
+</ion-content>

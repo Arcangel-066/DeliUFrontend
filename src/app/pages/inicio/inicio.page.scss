@@ -1,0 +1,212 @@
+
+.inicio-header ion-toolbar {
+  --background: #FFFCF7;
+  --color: #49352B;
+}
+
+.inicio-header ion-title {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.marca {
+  color: #49352B;
+}
+
+.marca-acento {
+  color: #C87555;
+}
+
+ion-content {
+  --background: #F5EFE6;
+}
+
+/* Bienvenida */
+.bienvenida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 26px 22px;
+  margin-bottom: 26px;
+  border-radius: 20px;
+  background: #49352B;
+  color: #FFFCF7;
+  overflow: hidden;
+  position: relative;
+}
+
+.bienvenida-contenido {
+  flex: 1;
+}
+
+.etiqueta-bienvenida,
+.etiqueta-seccion {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.etiqueta-bienvenida {
+  color: #DCCBB5;
+}
+
+.bienvenida h1 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.saludo {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.mensaje-bienvenida {
+  color: #DCCBB5;
+  font-size: 13px;
+  margin: 0;
+}
+
+.bienvenida-icono {
+  font-size: 65px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* Accesos rápidos */
+.seccion-acciones {
+  margin-bottom: 30px;
+}
+
+.seccion-acciones h2 {
+  color: #49352B;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acciones ion-button {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  --border-radius: 10px;
+}
+
+/* Catálogo */
+.catalogo {
+  margin-top: 10px;
+}
+
+.catalogo-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.etiqueta-seccion {
+  color: #A66A4D;
+}
+
+.catalogo-encabezado h2 {
+  color: #49352B;
+  font-size: 23px;
+  font-weight: 800;
+  margin: 7px 0;
+}
+
+.catalogo-encabezado p {
+  color: #89796B;
+  font-size: 13px;
+  margin: 0;
+}
+
+.contador-productos {
+  background: #E9DCCB;
+  color: #49352B;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.contador-productos span {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sin-productos {
+  padding: 20px;
+  text-align: center;
+  color: #89796B;
+  background: #FFFCF7;
+  border-radius: 12px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 480px) {
+  .bienvenida {
+    padding: 22px 17px;
+  }
+
+  .bienvenida h1 {
+    font-size: 21px;
+  }
+
+  .bienvenida-icono {
+    font-size: 48px;
+  }
+
+  .acciones ion-button {
+    font-size: 10px;
+  }
+
+  .catalogo-encabezado h2 {
+    font-size: 19px;
+  }
+}
+
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.productos-grid app-producto-card {
+  display: block;
+  min-width: 0;
+}
+
+/* Tablets */
+@media (max-width: 1000px) {
+  .productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .productos-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+

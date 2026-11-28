@@ -1,0 +1,135 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/admin-dashboard">← PANEL</ion-button>
+    </ion-buttons>
+    <ion-title>DeliU · Usuarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding usuarios-content">
+
+  <section class="usuarios-encabezado">
+    <span class="etiqueta">GESTIÓN DE CUENTAS</span>
+    <h1>Administrar usuarios</h1>
+    <p>Consulta y administra las cuentas de tu comunidad DeliU.</p>
+
+    <div class="resumen-usuarios">
+      <div>
+        <span>Total de usuarios</span>
+        <strong>{{ usuarios.length }}</strong>
+      </div>
+      <div>
+        <span>Resultados</span>
+        <strong>{{ usuariosFiltrados.length }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR -->
+  <section class="busqueda-usuarios">
+    <span class="etiqueta">DIRECTORIO</span>
+    <h2>Buscar usuarios</h2>
+
+    <ion-searchbar
+      class="buscador"
+      placeholder="Nombre, usuario o correo"
+      [(ngModel)]="busqueda"
+      (ionInput)="filtrarUsuarios()">
+    </ion-searchbar>
+  </section>
+
+  <!-- CARGANDO -->
+  @if (cargando) {
+    <div class="mensaje-usuarios">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando usuarios...</p>
+    </div>
+  }
+
+  <!-- ERROR -->
+  @if (error) {
+    <div class="mensaje-error">
+      <p>{{ error }}</p>
+      <ion-button class="boton-reintentar" (click)="cargarUsuarios()">
+        Reintentar
+      </ion-button>
+    </div>
+  }
+
+  <!-- LISTADO -->
+  @if (!cargando && !error) {
+
+    @if (usuariosFiltrados.length === 0) {
+      <div class="usuarios-vacio">
+        <span>👥</span>
+        <h2>No se encontraron usuarios</h2>
+        <p>Prueba con otro nombre, usuario o correo electrónico.</p>
+      </div>
+    }
+
+    <div class="usuarios-grid">
+
+      @for (usuario of usuariosFiltrados; track usuario.id) {
+        <ion-card class="usuario-card">
+
+          <ion-card-content>
+
+            <div class="usuario-superior">
+              <div class="usuario-avatar">👤</div>
+
+              <span class="estado-usuario"
+                [class.activo]="usuario.is_active"
+                [class.inactivo]="!usuario.is_active">
+                {{ usuario.is_active ? 'Activo' : 'Desactivado' }}
+              </span>
+            </div>
+
+            <h2>
+              {{ (usuario.first_name || usuario.last_name)
+                ? (usuario.first_name + ' ' + usuario.last_name).trim()
+                : usuario.username }}
+            </h2>
+
+            <p class="usuario-nombre">@{{ usuario.username }}</p>
+
+            <p class="usuario-correo">
+              {{ usuario.email || 'Sin correo registrado' }}
+            </p>
+
+            <div class="usuario-rol">
+              <span>Tipo de cuenta</span>
+              <strong [class.rol-admin]="usuario.is_staff">
+                {{ usuario.is_staff ? 'Administrador' : 'Estudiante' }}
+              </strong>
+            </div>
+
+            <div class="usuario-acciones">
+
+              <ion-button
+                expand="block"
+                [class.boton-desactivar]="usuario.is_active"
+                [class.boton-activar]="!usuario.is_active"
+                (click)="cambiarEstado(usuario)">
+                {{ usuario.is_active ? 'Desactivar cuenta' : 'Activar cuenta' }}
+              </ion-button>
+
+              <ion-button
+                expand="block"
+                class="boton-rol"
+                (click)="cambiarRol(usuario)">
+                {{ usuario.is_staff ? 'Hacer estudiante' : 'Hacer administrador' }}
+              </ion-button>
+
+            </div>
+
+          </ion-card-content>
+
+        </ion-card>
+      }
+
+    </div>
+  }
+
+</ion-content>

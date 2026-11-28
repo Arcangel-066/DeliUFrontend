@@ -1,0 +1,138 @@
+
+<ion-header class="carrito-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/inicio" class="boton-inicio">
+        ← INICIO
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Mi carrito 🛒</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Encabezado -->
+  <section class="encabezado-carrito">
+    <span class="etiqueta-seccion">TU SELECCIÓN</span>
+    <h1>Mi pedido</h1>
+    <p>Revisa tus productos antes de confirmar.</p>
+  </section>
+
+  <!-- Carrito vacío -->
+  @if (productos.length === 0) {
+    <div class="carrito-vacio">
+      <div class="icono-vacio">🛒</div>
+      <h2>Tu carrito está vacío</h2>
+      <p>¡Anímate a descubrir algo delicioso!</p>
+
+      <ion-button routerLink="/inicio" expand="block">
+        Explorar productos
+      </ion-button>
+    </div>
+  }
+
+  <!-- Productos -->
+  @for (producto of productos; track producto.producto.id) {
+    <ion-card class="producto-carrito">
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ producto.producto.nombre }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="detalle-precio">
+          <span>Precio unitario</span>
+          <strong>
+            ${{ producto.producto.precio | number:'1.0-0':'es-CO' }}
+          </strong>
+        </div>
+
+        <div class="controles-cantidad">
+          <span>Cantidad</span>
+
+          <div class="botones-cantidad">
+            <ion-button
+              color="medium"
+              fill="outline"
+              (click)="disminuirCantidad(producto.producto.id)">
+              −
+            </ion-button>
+
+            <strong>{{ producto.cantidad }}</strong>
+
+            <ion-button
+              color="primary"
+              fill="outline"
+              (click)="aumentarCantidad(producto.producto.id)">
+              +
+            </ion-button>
+          </div>
+        </div>
+
+        <div class="resumen-producto">
+          <div>
+            <span>Subtotal</span>
+            <strong>
+              ${{ producto.producto.precio * producto.cantidad | number:'1.0-0':'es-CO' }}
+            </strong>
+          </div>
+
+          <ion-button
+            color="danger"
+            fill="clear"
+            (click)="eliminarProducto(producto.producto.id)">
+            Eliminar
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <!-- Resumen -->
+  @if (productos.length > 0) {
+    <section class="resumen-compra">
+
+      <span class="etiqueta-seccion">RESUMEN</span>
+      <h2>Resumen de compra</h2>
+
+      <div class="resumen-linea">
+        <span>Productos diferentes</span>
+        <strong>{{ productos.length }}</strong>
+      </div>
+
+      <div class="resumen-linea">
+        <span>Unidades totales</span>
+        <strong>{{ obtenerCantidadTotal() }}</strong>
+      </div>
+
+      <div class="total-compra">
+        <span>Total a pagar</span>
+        <strong>
+          ${{ total | number:'1.0-0':'es-CO' }}
+        </strong>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="boton-confirmar"
+        [disabled]="productos.length === 0 || procesando"
+        (click)="confirmarPedido()">
+
+        {{ procesando ? 'Procesando pedido...' : 'Confirmar pedido' }}
+
+      </ion-button>
+
+      <p class="nota-pago">
+        Después de confirmar podrás realizar el pago desde tu historial de pedidos.
+      </p>
+
+    </section>
+  }
+
+</ion-content>

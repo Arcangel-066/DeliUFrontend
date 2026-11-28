@@ -1,0 +1,196 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/admin-dashboard">
+        ← PANEL
+      </ion-button>
+    </ion-buttons>
+    <ion-title>DeliU · Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding productos-admin-content">
+
+  <section class="productos-encabezado">
+    <span class="etiqueta">GESTIÓN DEL CATÁLOGO</span>
+    <h1>Administrar productos</h1>
+    <p>Organiza los productos que forman parte de tu cafetería.</p>
+
+    <ion-button expand="block" class="boton-agregar"
+      (click)="mostrarFormulario()">
+      + Agregar producto
+    </ion-button>
+  </section>
+
+  <!-- FORMULARIO -->
+  @if (mostrarFormularioProducto) {
+    <section class="formulario-producto" id="formulario-producto">
+
+      <span class="etiqueta">CATÁLOGO DELIU</span>
+      <h2>{{ modoEdicion ? 'Editar producto' : 'Nuevo producto' }}</h2>
+      <p>Completa la información del producto.</p>
+
+      <ion-item class="campo-producto">
+        <ion-label position="stacked">Nombre del producto</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="productoFormulario.nombre"
+          placeholder="Ej: Café americano">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-producto">
+        <ion-label position="stacked">Descripción</ion-label>
+        <ion-textarea
+          [(ngModel)]="productoFormulario.descripcion"
+          placeholder="Describe el producto">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item class="campo-producto">
+        <ion-label position="stacked">Precio (COP)</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="productoFormulario.precio"
+          min="0">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-producto">
+        <ion-label position="stacked">Categoría</ion-label>
+        <ion-select
+          [(ngModel)]="productoFormulario.categoria"
+          placeholder="Selecciona una categoría">
+
+          @for (categoria of categorias; track categoria.id) {
+            <ion-select-option [value]="categoria.id">
+              {{ categoria.nombre }}
+            </ion-select-option>
+          }
+
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="campo-producto">
+        <ion-label position="stacked">Tiempo estimado para recoger (minutos)</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="productoFormulario.tiempo_preparacion"
+          min="1">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo-disponibilidad">
+        <ion-label>Producto disponible</ion-label>
+        <ion-toggle [(ngModel)]="productoFormulario.disponible"></ion-toggle>
+      </ion-item>
+
+      <ion-button expand="block" class="boton-guardar"
+        (click)="guardarProducto()">
+        {{ modoEdicion ? 'Guardar cambios' : 'Registrar producto' }}
+      </ion-button>
+
+      <ion-button expand="block" class="boton-cancelar"
+        (click)="cerrarFormulario()">
+        Cancelar
+      </ion-button>
+
+    </section>
+  }
+
+  <!-- ESTADOS -->
+  @if (cargando) {
+    <div class="mensaje-productos">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando productos...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="mensaje-error">{{ error }}</div>
+  }
+
+  <!-- CATÁLOGO -->
+  @if (!cargando && !error) {
+
+    <section class="catalogo-productos">
+
+      <div class="catalogo-titulo">
+        <div>
+          <span class="etiqueta">TU MENÚ</span>
+          <h2>Productos registrados</h2>
+        </div>
+
+        <span class="contador-productos">{{ productos.length }}</span>
+      </div>
+
+      @if (productos.length === 0) {
+        <div class="productos-vacio">
+          <span>☕</span>
+          <h3>Aún no hay productos</h3>
+          <p>Agrega tu primer producto al catálogo.</p>
+        </div>
+      }
+
+      <div class="productos-grid">
+
+        @for (producto of productos; track producto.id) {
+          <ion-card class="producto-admin-card">
+
+            <ion-card-header>
+              <div class="producto-card-superior">
+                <span class="producto-icono">☕</span>
+
+                <span class="disponibilidad-badge"
+                  [class.disponible]="producto.disponible"
+                  [class.no-disponible]="!producto.disponible">
+                  {{ producto.disponible ? 'Disponible' : 'No disponible' }}
+                </span>
+              </div>
+
+              <ion-card-title>{{ producto.nombre }}</ion-card-title>
+
+              <ion-card-subtitle>
+                {{ producto.categoria_nombre }}
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+
+              <p class="producto-descripcion">
+                {{ producto.descripcion }}
+              </p>
+
+              <div class="producto-detalles">
+                <div>
+                  <span>Precio</span>
+                  <strong>{{ producto.precio | currency:'COP':'symbol':'1.0-0' }}</strong>
+                </div>
+
+                <div>
+                  <span>Preparación</span>
+                  <strong>{{ producto.tiempo_preparacion }} min</strong>
+                </div>
+              </div>
+
+              <ion-button expand="block" class="boton-editar"
+                (click)="editarProducto(producto)">
+                Editar producto
+              </ion-button>
+
+              <ion-button expand="block" class="boton-eliminar"
+                (click)="eliminarProducto(producto)">
+                Eliminar producto
+              </ion-button>
+
+            </ion-card-content>
+
+          </ion-card>
+        }
+
+      </div>
+    </section>
+  }
+
+</ion-content>

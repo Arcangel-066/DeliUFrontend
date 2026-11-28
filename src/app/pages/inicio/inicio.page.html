@@ -1,0 +1,104 @@
+
+<ion-header class="inicio-header">
+  <ion-toolbar>
+    <ion-title>
+      <span class="marca">Deli</span><span class="marca-acento">U</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Bienvenida -->
+  <section class="bienvenida">
+    <div class="bienvenida-contenido">
+      <span class="etiqueta-bienvenida">CAFETERÍA UNIVERSITARIA</span>
+
+      <h1>{{ titulo }}</h1>
+
+      <p class="saludo">
+        ¡Hola, {{ usuario.first_name || usuario.username }}! 👋
+      </p>
+
+      <p class="mensaje-bienvenida">
+        {{ mensaje }}
+      </p>
+    </div>
+
+    <div class="bienvenida-icono">
+      ☕
+    </div>
+  </section>
+
+  <!-- Accesos rápidos -->
+  <section class="seccion-acciones">
+    <h2>Accesos rápidos</h2>
+
+    <div class="acciones">
+
+      <ion-button routerLink="/perfil" color="secondary">
+        Mi perfil
+      </ion-button>
+
+      <ion-button routerLink="/carrito" color="primary">
+        Mi carrito 🛒
+      </ion-button>
+
+      <ion-button routerLink="/historial" color="tertiary">
+        Mis pedidos
+      </ion-button>
+
+      <ion-button
+        *ngIf="usuario?.is_staff"
+        routerLink="/admin-dashboard"
+        color="warning">
+        Panel administrativo
+      </ion-button>
+
+      <ion-button color="danger" (click)="cerrarSesion()">
+        Cerrar sesión
+      </ion-button>
+
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="catalogo">
+
+    <div class="catalogo-encabezado">
+      <div>
+        <span class="etiqueta-seccion">HECHO PARA TU DÍA</span>
+        <h2>Descubre nuestro menú</h2>
+        <p>Encuentra algo delicioso para disfrutar.</p>
+      </div>
+
+      <div class="contador-productos">
+        {{ productos.length }}
+        <span>productos</span>
+      </div>
+    </div>
+
+    <p class="sin-productos" *ngIf="productos.length === 0">
+      No se encontraron productos.
+    </p>
+
+    <div class="productos-grid">
+      <app-producto-card
+        *ngFor="let producto of productos"
+        [id]="producto.id"
+        [nombre]="producto.nombre"
+        [imagen]="obtenerImagen(producto.nombre)"
+        [descripcion]="producto.descripcion"
+        [precio]="producto.precio"
+        [categoria]="producto.categoria"
+        [categoria_nombre]="producto.categoria_nombre"
+        [disponible]="producto.disponible"
+        [tiempo_preparacion]="producto.tiempo_preparacion"
+        (agregar)="agregarProducto($event)">
+      </app-producto-card>
+    
+    </div>
+
+  </section>
+
+</ion-content>

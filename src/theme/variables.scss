@@ -1,0 +1,47 @@
+
+/*
+ * DeliU - Cafetería Universitaria
+ * Identidad visual: moderna, cálida y gastronómica.
+ */
+
+:root {
+  /** Colores principales **/
+  --ion-color-primary: #C87555;
+  --ion-color-primary-rgb: 200, 117, 85;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #b0664b;
+  --ion-color-primary-tint: #ce8267;
+
+  /** Color secundario **/
+  --ion-color-secondary: #78815A;
+  --ion-color-secondary-rgb: 120, 129, 90;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #6a714f;
+  --ion-color-secondary-tint: #868d6b;
+
+  /** Color terciario **/
+  --ion-color-tertiary: #DCCBB5;
+  --ion-color-tertiary-rgb: 220, 203, 181;
+  --ion-color-tertiary-contrast: #49352B;
+  --ion-color-tertiary-contrast-rgb: 73, 53, 43;
+  --ion-color-tertiary-shade: #c2b39f;
+  --ion-color-tertiary-tint: #e0d1be;
+
+  /** Fondo y superficies **/
+  --ion-background-color: #F5EFE6;
+  --ion-background-color-rgb: 245, 239, 230;
+
+  --ion-card-background: #FFFCF7;
+
+  /** Textos **/
+  --ion-text-color: #49352B;
+  --ion-text-color-rgb: 73, 53, 43;
+
+  /** Bordes **/
+  --ion-border-color: #DCCBB5;
+
+  /** Tipografía **/
+  --ion-font-family: 'Arial', sans-serif;
+}

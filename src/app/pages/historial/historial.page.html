@@ -1,0 +1,139 @@
+
+<ion-header class="historial-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/inicio" class="boton-inicio">
+        ← INICIO
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Mis pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Encabezado -->
+  <section class="encabezado-historial">
+    <span class="etiqueta-seccion">TU ACTIVIDAD</span>
+    <h1>Historial de pedidos</h1>
+    <p>Consulta tus compras y el estado de tus pedidos.</p>
+  </section>
+
+  <!-- Cargando -->
+  <div class="mensaje-estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tus pedidos...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="mensaje-error" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- Sin pedidos -->
+  <div class="historial-vacio"
+       *ngIf="!cargando && !error && pedidos.length === 0">
+
+    <div class="icono-vacio">📋</div>
+    <h2>Aún no tienes pedidos</h2>
+    <p>Cuando realices una compra, aparecerá aquí.</p>
+
+    <ion-button routerLink="/inicio" expand="block">
+      Explorar menú
+    </ion-button>
+  </div>
+
+  <!-- Lista de pedidos -->
+  <section class="lista-pedidos" *ngIf="pedidos.length > 0">
+
+    <div class="contador-pedidos">
+      {{ pedidos.length }}
+      {{ pedidos.length === 1 ? 'pedido registrado' : 'pedidos registrados' }}
+    </div>
+
+    <ion-card class="pedido-card" *ngFor="let pedido of pedidos">
+
+      <ion-card-header>
+
+        <div class="pedido-encabezado">
+          <div>
+            <span class="etiqueta-seccion">ORDEN</span>
+            <ion-card-title>
+              Pedido #{{ pedido.id }}
+            </ion-card-title>
+          </div>
+
+          <ion-badge
+            class="estado-pedido"
+            [ngClass]="'estado-' + pedido.estado">
+            {{ pedido.estado }}
+          </ion-badge>
+        </div>
+
+        <ion-card-subtitle>
+          {{ pedido.fecha_creacion | date:'dd/MM/yyyy HH:mm' }}
+        </ion-card-subtitle>
+
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <h3>Productos del pedido</h3>
+
+        <div class="item-pedido" *ngFor="let item of pedido.items">
+
+          <div>
+            <strong>{{ item.producto_nombre }}</strong>
+            <span>Cantidad: {{ item.cantidad }}</span>
+          </div>
+
+          <strong class="subtotal">
+            ${{ item.subtotal | number:'1.0-0':'es-CO' }}
+          </strong>
+
+        </div>
+
+        <div class="total-pedido">
+          <span>Total del pedido</span>
+          <strong>
+            ${{ pedido.total | number:'1.0-0':'es-CO' }}
+          </strong>
+        </div>
+
+        <!-- Pago pendiente -->
+        <div class="pago-pendiente"
+             *ngIf="pedido.estado === 'pendiente'">
+
+          <p>Este pedido está pendiente de pago.</p>
+
+          <ion-button
+            expand="block"
+            class="boton-pagar"
+            (click)="realizarPago(pedido)">
+
+            Pagar pedido
+
+          </ion-button>
+
+        </div>
+
+        <!-- Pedido pagado o en otro estado -->
+        <div class="pedido-procesado"
+             *ngIf="pedido.estado !== 'pendiente'">
+
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+          <span>
+            Este pedido ya no está pendiente de pago.
+          </span>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </section>
+
+</ion-content>

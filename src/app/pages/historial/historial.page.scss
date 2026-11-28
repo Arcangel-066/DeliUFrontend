@@ -1,0 +1,280 @@
+
+ion-content {
+  --background: #F5EFE6;
+}
+
+.historial-header ion-toolbar {
+  --background: #FFFCF7;
+  --color: #49352B;
+}
+
+.historial-header ion-title {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.boton-inicio {
+  color: #A85D3D;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Encabezado */
+.encabezado-historial {
+  margin-bottom: 25px;
+}
+
+.etiqueta-seccion {
+  color: #A66A4D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.encabezado-historial h1 {
+  color: #49352B;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.encabezado-historial p {
+  color: #89796B;
+  font-size: 13px;
+}
+
+/* Mensajes */
+.mensaje-estado,
+.historial-vacio {
+  background: #FFFCF7;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  color: #49352B;
+}
+
+.mensaje-estado ion-spinner {
+  color: #C87555;
+}
+
+.mensaje-error {
+  padding: 15px;
+  border-radius: 12px;
+  background: #FCE8E6;
+  color: #A52A2A;
+}
+
+.historial-vacio {
+  padding: 35px 20px;
+}
+
+.icono-vacio {
+  font-size: 50px;
+}
+
+.historial-vacio h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.historial-vacio p {
+  color: #89796B;
+}
+
+.historial-vacio ion-button {
+  margin-top: 18px;
+  --background: #C87555;
+  --border-radius: 10px;
+}
+
+/* Lista */
+.contador-pedidos {
+  color: #89796B;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pedido-card {
+  margin: 0 0 18px;
+  background: #FFFCF7;
+  border: 1px solid #E9DCCB;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(73, 53, 43, 0.06);
+}
+
+.pedido-card ion-card-header {
+  padding-bottom: 12px;
+}
+
+.pedido-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pedido-card ion-card-title {
+  color: #49352B;
+  font-size: 19px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.pedido-card ion-card-subtitle {
+  color: #89796B;
+  font-size: 12px;
+}
+
+.estado-pedido {
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  text-transform: capitalize;
+  white-space: normal;
+  text-align: center;
+  background: #E9DCCB;
+  color: #49352B;
+}
+
+/* Estados */
+.estado-pendiente {
+  background: #FFF0C2;
+  color: #8A5A00;
+}
+
+.estado-en_preparacion {
+  background: #DDE9F7;
+  color: #28568A;
+}
+
+.estado-listo {
+  background: #DDF1DF;
+  color: #246B35;
+}
+
+.estado-entregado {
+  background: #DDF1DF;
+  color: #246B35;
+}
+
+.estado-cancelado {
+  background: #FCE1DF;
+  color: #A52A2A;
+}
+
+/* Productos */
+.pedido-card ion-card-content {
+  color: #49352B;
+}
+
+.pedido-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.item-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #E9DCCB;
+}
+
+.item-pedido > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-pedido strong {
+  color: #49352B;
+  font-size: 13px;
+}
+
+.item-pedido span {
+  color: #89796B;
+  font-size: 11px;
+}
+
+.subtotal {
+  white-space: nowrap;
+  color: #B85E3D !important;
+}
+
+/* Total */
+.total-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  margin-top: 5px;
+}
+
+.total-pedido span {
+  color: #49352B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.total-pedido strong {
+  color: #B85E3D;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* Pago */
+.pago-pendiente {
+  background: #F5EFE6;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.pago-pendiente p {
+  color: #89796B;
+  font-size: 12px;
+  margin-top: 0;
+}
+
+.boton-pagar {
+  --background: #C87555;
+  --background-activated: #A85D3D;
+  --color: #FFFFFF;
+  --border-radius: 10px;
+  font-weight: 800;
+}
+
+.pedido-procesado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #E7F1E5;
+  color: #356B3D;
+  font-size: 12px;
+}
+
+.pedido-procesado ion-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .encabezado-historial h1 {
+    font-size: 23px;
+  }
+
+  .pedido-encabezado {
+    align-items: flex-start;
+  }
+
+  .total-pedido strong {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,254 @@
+
+.categorias-content {
+  --background: #F5EFE6;
+  --color: #49352B;
+}
+
+.categorias-encabezado {
+  margin: 10px 0 28px;
+
+  .etiqueta {
+    color: #C87555;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    color: #49352B;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 12px 0 8px;
+  }
+
+  p {
+    color: #8A7668;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.etiqueta {
+  display: block;
+  color: #C87555;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.boton-agregar,
+.boton-guardar {
+  --background: #C87555;
+  --background-hover: #B56547;
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 46px;
+  font-weight: 700;
+}
+
+.formulario-categoria {
+  max-width: 750px;
+  margin: 0 auto 30px;
+  padding: 24px;
+  background: #FFFCF7;
+  border: 1px solid #DCCBB5;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(73, 53, 43, 0.06);
+
+  h2 {
+    color: #49352B;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 10px 0;
+  }
+
+  > p {
+    color: #8A7668;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+}
+
+.campo-categoria {
+  --background: #F5EFE6;
+  --color: #49352B;
+  --border-color: #DCCBB5;
+  --highlight-color-focused: #C87555;
+  --padding-start: 12px;
+
+  margin-bottom: 14px;
+  border: 1px solid #DCCBB5;
+  border-radius: 12px;
+
+  ion-input,
+  ion-textarea {
+    --color: #49352B;
+    --placeholder-color: #A18D7D;
+  }
+
+  ion-input::part(label),
+  ion-textarea::part(label) {
+    color: #8A7668;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.boton-cancelar {
+  --background: #E8DED1;
+  --color: #49352B;
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 44px;
+  font-weight: 700;
+}
+
+.catalogo-categorias {
+  margin-top: 30px;
+}
+
+.catalogo-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+
+  h2 {
+    color: #49352B;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 9px 0 0;
+  }
+}
+
+.contador-categorias {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #49352B;
+  color: #FFFCF7;
+  font-weight: 800;
+}
+
+.categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.categoria-card {
+  margin: 0;
+  background: #FFFCF7;
+  border: 1px solid #DCCBB5;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(73, 53, 43, 0.05);
+
+  ion-card-content {
+    padding: 20px;
+  }
+
+  h3 {
+    color: #49352B;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 14px 0 8px;
+  }
+}
+
+.categoria-icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #F5EFE6;
+  font-size: 25px;
+}
+
+.categoria-descripcion {
+  color: #8A7668;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.categoria-acciones {
+  margin-top: 18px;
+
+  ion-button {
+    --border-radius: 10px;
+    --box-shadow: none;
+    height: 42px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 9px 0 0;
+  }
+}
+
+.boton-editar {
+  --background: #78815A;
+  --color: #FFFCF7;
+}
+
+.boton-eliminar {
+  --background: #F7DFDA;
+  --color: #A44738;
+}
+
+.mensaje-categorias,
+.categorias-vacio {
+  text-align: center;
+  padding: 40px 20px;
+  color: #8A7668;
+
+  ion-spinner {
+    color: #C87555;
+  }
+
+  span {
+    font-size: 45px;
+  }
+
+  h3 {
+    color: #49352B;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  p {
+    font-size: 13px;
+  }
+}
+
+.mensaje-error {
+  padding: 15px;
+  border-radius: 12px;
+  background: #F7DFDA;
+  color: #A44738;
+  font-size: 13px;
+}
+
+.categorias-footer {
+  text-align: center;
+  color: #A18D7D;
+  font-size: 12px;
+  padding: 25px 0;
+}
+
+@media (max-width: 1000px) {
+  .categorias-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .categorias-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-categoria {
+    padding: 18px;
+  }
+}

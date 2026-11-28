@@ -1,0 +1,112 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/admin-dashboard">
+        ← PANEL
+      </ion-button>
+    </ion-buttons>
+    <ion-title>DeliU · Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding pedidos-content">
+
+  <section class="pedidos-encabezado">
+    <span class="etiqueta">CENTRO DE OPERACIONES</span>
+    <h1>Gestión de pedidos</h1>
+    <p>Consulta y administra los pedidos de tu cafetería.</p>
+  </section>
+
+  @if (cargando) {
+    <div class="mensaje-estado">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando pedidos...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="mensaje-error">
+      {{ error }}
+    </div>
+  }
+
+  @if (!cargando && pedidos.length === 0 && !error) {
+    <div class="pedidos-vacio">
+      <span>🛍️</span>
+      <h2>No hay pedidos registrados</h2>
+      <p>Cuando los estudiantes realicen pedidos, aparecerán aquí.</p>
+    </div>
+  }
+
+  @for (pedido of pedidos; track pedido.id) {
+    <ion-card class="pedido-card">
+
+      <ion-card-header>
+
+        <div class="pedido-superior">
+          <div>
+            <span class="pedido-referencia">PEDIDO</span>
+            <ion-card-title>#{{ pedido.id }}</ion-card-title>
+          </div>
+
+          <span class="estado-badge" [ngClass]="'estado-' + pedido.estado">
+            {{ pedido.estado === 'en_preparacion' ? 'En preparación' :
+               pedido.estado === 'pendiente' ? 'Pendiente' :
+               pedido.estado === 'listo' ? 'Listo' :
+               pedido.estado === 'entregado' ? 'Entregado' :
+               pedido.estado === 'cancelado' ? 'Cancelado' : pedido.estado }}
+          </span>
+        </div>
+
+        <div class="pedido-datos">
+          <p><strong>Estudiante:</strong> {{ pedido.estudiante_nombre }}</p>
+          <p><strong>Fecha:</strong> {{ pedido.fecha_creacion | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="seccion-productos">
+          <h3>Productos del pedido</h3>
+
+          @for (item of pedido.items; track $index) {
+            <div class="producto-fila">
+              <div>
+                <strong>{{ item.producto_nombre }}</strong>
+                <span>Cantidad: {{ item.cantidad }}</span>
+              </div>
+
+              <strong>${{ item.subtotal | number:'1.0-0' }}</strong>
+            </div>
+          }
+        </div>
+
+        <div class="pedido-total">
+          <span>Total del pedido</span>
+          <strong>${{ pedido.total | number:'1.0-0' }}</strong>
+        </div>
+
+        <div class="actualizar-estado">
+          <label>Actualizar estado del pedido</label>
+
+          <select
+            [value]="pedido.estado"
+            (change)="cambiarEstado(pedido, $any($event.target).value)">
+
+            <option value="pendiente">Pendiente</option>
+            <option value="en_preparacion">En preparación</option>
+            <option value="listo">Listo</option>
+            <option value="entregado">Entregado</option>
+            <option value="cancelado">Cancelado</option>
+
+          </select>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+  }
+
+</ion-content>

@@ -1,0 +1,121 @@
+.producto-imagen {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #E9DCCB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.producto-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 8px;
+}
+
+.producto-card {
+  position: relative;
+  margin: 12px 0 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFCF7;
+  border: 1px solid #E8DCCB;
+  box-shadow: 0 4px 12px rgba(73, 53, 43, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(73, 53, 43, 0.12);
+}
+
+.producto-acento {
+  height: 5px;
+  background: #C87555;
+}
+
+ion-card-header {
+  padding: 18px 18px 10px;
+}
+
+.producto-categoria {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 11px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  background: #F1E6D8;
+  color: #78533F;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+ion-card-title {
+  color: #49352B;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+ion-card-subtitle {
+  color: #89796B;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+ion-card-content {
+  padding: 8px 18px 18px;
+}
+
+.producto-precio {
+  color: #B56548;
+  font-size: 23px;
+  font-weight: 800;
+  margin: 5px 0 15px;
+}
+
+.producto-informacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.producto-informacion span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #786B5F;
+  font-size: 13px;
+}
+
+.producto-informacion ion-icon {
+  font-size: 17px;
+  color: #78815A;
+}
+
+.producto-informacion ion-badge {
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.boton-agregar {
+  --background: #C87555;
+  --background-hover: #B56548;
+  --background-activated: #A85D43;
+  --border-radius: 10px;
+  --box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.boton-agregar:disabled {
+  opacity: 0.5;
+}

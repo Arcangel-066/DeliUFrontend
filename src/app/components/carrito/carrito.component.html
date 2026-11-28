@@ -1,0 +1,38 @@
+<h2>Mi carrito 🛒</h2>
+
+@if (productos.length === 0) {
+  <p>No hay productos en el carrito.</p>
+}
+
+@for (item of productos; track item.producto.id) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        {{ item.producto.nombre }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>Precio: ${{ item.producto.precio | number:'1.0-0' }}</p>
+      <p>Cantidad: {{ item.cantidad }}</p>
+      <p>
+        Subtotal:
+        ${{ item.producto.precio * item.cantidad | number:'1.0-0' }}
+      </p>
+      <ion-button size="small" (click)="disminuir(item.producto.id)">
+        -
+      </ion-button>
+
+      <ion-button size="small" (click)="aumentar(item.producto.id)">
+        +
+      </ion-button>
+
+<ion-button
+  size="small"
+  color="danger"
+  (click)="eliminar(item.producto.id)">
+  Eliminar
+</ion-button>
+    </ion-card-content>
+  </ion-card>
+}
